@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --burgundy: #97144D; --ink: #2A0E1B; --muted: #5B4650; --line: #EEDFE5; --blush: #FBEFF3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FBF7F5; color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 24px 64px; display: flex; flex-direction: column; gap: 24px; }
+  h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; }
+  .lede { margin: 0; font-size: 17px; line-height: 1.55; color: var(--muted); }
+  .states { display: flex; flex-wrap: wrap; gap: 8px; }
+  .states button { font: inherit; font-size: 15px; font-weight: 700; min-height: 44px; padding: 9px 18px; border-radius: 999px;
+    cursor: pointer; border: 2px solid var(--line); background: #fff; color: var(--ink); }
+  .states button[aria-pressed="true"] { border-color: var(--burgundy); background: var(--blush); }
+  .stage { width: 100%; max-width: 520px; aspect-ratio: 1 / 1; border: 0; padding: 0; border-radius: 24px; background: var(--blush);
+    cursor: pointer; position: relative; overflow: hidden; align-self: center; }
+  .stage:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 3px; }
+  .stage > * { position: absolute; inset: 0; }
+  .stage > .state-tag { inset: 14px auto auto 50%; transform: translateX(-50%); z-index: 2; pointer-events: none;
+    padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.85); color: var(--burgundy);
+    font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pom</h1>
+  <p class="lede">A shaggy burgundy pom-pom, from deep burgundy on top to rose at the bottom. Pick a state, or click Pom to boop him.</p>
+  <div class="states" role="group" aria-label="Mascot state">
+    <button type="button" data-state="idle" aria-pressed="true">Idle</button>
+    <button type="button" data-state="listening" aria-pressed="false">Listening</button>
+    <button type="button" data-state="thinking" aria-pressed="false">Thinking</button>
+    <button type="button" data-state="talking" aria-pressed="false">Talking</button>
+    <button type="button" data-state="happy" aria-pressed="false">Happy</button>
+    <button type="button" data-state="oops" aria-pressed="false">Oops</button>
+    <button type="button" data-state="sleeping" aria-pressed="false">Sleeping</button>
+    <button type="button" data-state="wake" aria-pressed="false">Wake from icon</button>
+  </div>
+  <button type="button" class="stage" id="pom" aria-label="Boop Pom"><span class="state-tag">Idle</span></button>
+</main>
+
+<script type="module">
+  import { MascotVideo } from './player/mascot-video.js';
+
+  const el = document.getElementById('pom');
+  const tag = el.querySelector('.state-tag');
+  const pom = await MascotVideo.create(el, { base: 'pom/', label: 'Pom' });
+  el.addEventListener('click', () => pom.boop());
+
+  const LABEL = { idle: 'Idle', listening: 'Listening', thinking: 'Thinking', talking: 'Talking', happy: 'Happy',
+    oops: 'Oops', sleeping: 'Sleeping', wake: 'Waking up' };
+  const buttons = [...document.querySelectorAll('[data-state]')];
+  let current = 'idle';
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const state = b.dataset.state;
+    current = state;
+    pom.setState(state);
+    tag.textContent = LABEL[state];
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    if (state === 'wake') setTimeout(() => { if (current === 'wake') tag.textContent = LABEL.idle; }, 1600);
+  }));
+</script>
+</body>
+</html>

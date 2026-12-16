@@ -1,0 +1,89 @@
+{
+ "fps": 30,
+ "version": 1797410554,
+ "states": {
+  "idle": {
+   "loop": "idle",
+   "exits": [
+    0.0,
+    0.5,
+    1.0,
+    1.5
+   ],
+   "duration": 2.0
+  },
+  "listening": {
+   "loop": "listening",
+   "exits": [
+    0.0,
+    0.3333,
+    0.6667,
+    1.0
+   ],
+   "duration": 1.3333333333333333,
+   "in": "listening_in",
+   "out": "listening_out"
+  },
+  "thinking": {
+   "loop": "thinking",
+   "exits": [
+    0.0,
+    0.3333,
+    0.6667,
+    1.0,
+    1.3333,
+    1.6667
+   ],
+   "duration": 2.0,
+   "in": "thinking_in",
+   "out": "thinking_out"
+  },
+  "talking": {
+   "loop": "talking",
+   "exits": [
+    0.0,
+    0.5,
+    1.0,
+    1.5
+   ],
+   "duration": 2.0,
+   "in": "talking_in",
+   "out": "talking_out"
+  },
+  "happy": {
+   "loop": "happy",
+   "exits": [
+    0.0,
+    1.0
+   ],
+   "duration": 2.0,
+   "in": "happy_in",
+   "out": "happy_out"
+  },
+  "oops": {
+   "loop": "oops",
+   "exits": [
+    0.0,
+    0.5,
+    1.0,
+    1.5
+   ],
+   "duration": 2.0,
+   "in": "oops_in",
+   "out": "oops_out"
+  },
+  "sleeping": {
+   "loop": "sleeping",
+   "exits": [
+    0.0,
+    0.5,
+    1.0,
+    1.5
+   ],
+   "duration": 2.0,
+   "in": "sleeping_in",
+   "out": "sleeping_out"
+  }
+ },
+ "wake": "wake"
+}
